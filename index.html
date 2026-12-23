@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanmai V U — Web 1</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    :root { --ink:#1d2433; --muted:#5b6475; --paper:#faf8f5; --card:#fff; --accent:#1f6f6b; --accent-2:#e9f2f1; --line:#dcd8d0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+    h1,h2 { font-family:Georgia,serif; line-height:1.2; margin:0 0 0.5rem; }
+    header.site { background:var(--ink); color:#fff; padding:14px 5%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    header.site .brand { font-family:Georgia,serif; font-size:1.2rem; }
+    nav button { background:none; border:0; color:#cfd6e4; font:inherit; cursor:pointer; margin-left:16px; padding:4px 0; border-bottom:2px solid transparent; }
+    nav button.active, nav button:hover { color:#fff; border-bottom-color:#7fd1c9; }
+    main { max-width:900px; margin:32px auto; padding:0 5%; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .hero { padding:24px 0 16px; }
+    .hero h1 { font-size:clamp(2rem,6vw,3rem); }
+    .hero p { color:var(--muted); max-width:60ch; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 20px; border:0; border-radius:4px; text-decoration:none; cursor:pointer; margin:6px 8px 6px 0; }
+    .btn.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+    section.block { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:24px; margin-bottom:20px; }
+    section.block h2 { border-bottom:2px solid var(--accent-2); padding-bottom:6px; margin-bottom:14px; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; padding:10px; border-bottom:1px solid var(--line); }
+    th { width:35%; color:var(--muted); }
+    .job { margin-bottom:14px; }
+    .job span { color:var(--muted); font-size:0.95rem; }
+    .tags { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .tags li { background:var(--accent-2); color:var(--accent); padding:4px 12px; border-radius:99px; }
+    .bar { background:var(--accent-2); border-radius:99px; height:10px; margin:4px 0 14px; overflow:hidden; }
+    .bar i { display:block; height:100%; width:0; background:var(--accent); border-radius:99px; }
+    .collapse-head { cursor:pointer; display:flex; justify-content:space-between; }
+    footer { text-align:center; color:var(--muted); padding:24px; font-size:0.9rem; }
+    @media print { header.site, footer, .btn { display:none; } body { background:#fff; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="brand">Thanmai V U</div>
+    <nav>
+      <button type="button" class="nav-btn active" data-page="home">Home</button>
+      <button type="button" class="nav-btn" data-page="resume">Resume</button>
+      <button type="button" class="nav-btn" data-page="biodata">Bio-data</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <h1>Hi, I'm Thanmai V U</h1>
+        <p>B.E. Computer Science &amp; Engineering student at Coorg Institute of Technology (VTU).</p>
+        <button type="button" class="btn nav-btn" data-page="resume">View resume</button>
+        <button type="button" class="btn alt nav-btn" data-page="biodata">View bio-data</button>
+      </div>
+      <section class="block">
+        <h2>About this site</h2>
+        <p id="greeting"></p>
+        <p>Multi-section Web Technology Lab submission built with HTML, CSS, JavaScript, and jQuery.</p>
+      </section>
+    </div>
+
+    <div id="page-resume" class="page">
+      <div class="hero">
+        <h1>Resume</h1>
+        <p>Thanmai V U &middot; B.E. CSE &middot; thanmaiunnikrishna@gmail.com</p>
+        <button type="button" class="btn" id="printBtn">Print / Save as PDF</button>
+      </div>
+      <section class="block">
+        <h2>Objective</h2>
+        <p>CSE student building practical web, AI, and IoT systems seeking internship opportunities.</p>
+      </section>
+      <section class="block">
+        <h2>Education</h2>
+        <div class="job"><strong>B.E. in Computer Science &amp; Engineering</strong><br><span>Coorg Institute of Technology, Ponnampet (VTU) &middot; 2024–2028</span></div>
+      </section>
+      <section class="block">
+        <h2>Skills</h2>
+        <p>C / C++ <span class="pct">80%</span></p><div class="bar"><i data-w="80"></i></div>
+        <p>JavaScript &amp; jQuery <span class="pct">75%</span></p><div class="bar"><i data-w="75"></i></div>
+        <p>SQL <span class="pct">65%</span></p><div class="bar"><i data-w="65"></i></div>
+      </section>
+      <section class="block">
+        <h2 class="collapse-head" id="projHead">Projects <span>(toggle)</span></h2>
+        <div id="projBody">
+          <div class="job"><strong>Smart Security System for Women Safety</strong><br><span>IoT + web safety system with alerts and routing.</span></div>
+          <div class="job"><strong>Cross-Modal TDA Mapper</strong><br><span>Topological analysis workflow for multimodal data.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-biodata" class="page">
+      <div class="hero"><h1>Bio-data</h1><p>Personal details at a glance.</p></div>
+      <section class="block">
+        <h2>Personal details</h2>
+        <table>
+          <tr><th>Name</th><td>Thanmai Velaida Unnikrishna</td></tr>
+          <tr><th>Birthplace</th><td>Gonikoppa, Karnataka</td></tr>
+          <tr><th>College</th><td>Coorg Institute of Technology</td></tr>
+          <tr><th>Languages</th><td>Kannada, Malayalam, English</td></tr>
+          <tr><th>Email</th><td>thanmaiunnikrishna@gmail.com</td></tr>
+        </table>
+      </section>
+      <section class="block">
+        <h2>Interests</h2>
+        <ul class="tags"><li>Astronomy</li><li>AI &amp; IoT</li><li>Web Dev</li></ul>
+      </section>
+      <section class="block">
+        <h2>Contact me</h2>
+        <button type="button" class="btn" id="showContact">Show contact</button>
+        <p id="contact" style="display:none">Email: thanmaiunnikrishna@gmail.com</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Thanmai V U</footer>
+
+  <script>
+    $(function () {
+      const h = new Date().getHours();
+      const g = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+      $("#greeting").text(`${g}! Thanks for visiting.`);
+
+      function animateBars() {
+        $(".bar i").each(function () {
+          $(this).stop(true).css("width", "0").animate({ width: `${$(this).data("w")}%` }, 700);
+        });
+      }
+
+      $(".nav-btn").on("click", function () {
+        const target = $(this).data("page");
+        $(".page").removeClass("active");
+        $(`#page-${target}`).addClass("active");
+        $("nav button").removeClass("active");
+        $(`nav button[data-page="${target}"]`).addClass("active");
+        if (target === "resume") animateBars();
+      });
+
+      $("#projHead").on("click", function () { $("#projBody").slideToggle(250); });
+      $("#showContact").on("click", function () {
+        $("#contact").fadeToggle(200);
+        $(this).text($("#contact").is(":visible") ? "Hide contact" : "Show contact");
+      });
+      $("#printBtn").on("click", function () { window.print(); });
+    });
+  </script>
+</body>
+</html>
